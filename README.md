@@ -58,7 +58,8 @@ test/                unidade e integração (DynamoDB Local)
 
 ## O que é simulado
 
-- **Pagamento**: `payment_mode = "simulado"` mostra um botão de pagamento de teste. Para cobrar de verdade,
-  integre um gateway (guia 04, seção 4.4). O fluxo de fila, novas tentativas, emissão e estorno já existe.
+- **Pagamento**: `payment_mode = "simulado"` mostra um botão de teste. A integração direta com a API Wakeup
+  emite boleto e Pix híbrido e recebe a liquidação por webhook; produção continua bloqueada até cadastrar as
+  credenciais e decidir a duração da reserva de vagas (guia 04, seção 4.4).
 - **E-mail**: real (SES), mas no sandbox só chega para endereços verificados até a AWS liberar a conta.
 # BILHETERIA-SERVERLESS-NA-AWS

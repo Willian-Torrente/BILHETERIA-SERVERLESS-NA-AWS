@@ -1,0 +1,14 @@
+# Produção. Antes de abrir para o público, veja docs/04-producao.md.
+env                       = "prod"
+payment_mode              = "indisponivel" # pedidos pagos ficam bloqueados até integrar um provedor real
+email_mode                = "ses"
+reservation_minutes       = 15
+certificate_delay_minutes = 60
+checkin_opens_hours       = 3
+api_rate_limit            = 100
+api_burst_limit           = 200
+enable_waf                = true
+waf_rate_limit            = 1000
+log_retention_days        = 90
+# domain_name             = "ingressos.suaempresa.com.br"
+# hosted_zone_id          = "Z0123456789ABCDEFGHIJ"

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bilheteria</title>
+    <meta name="description" content="Eventos, ingressos com QR code, check-in e certificado." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topo">
+      <a class="marca" href="#/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z" /></svg>
+        Bilheteria
+      </a>
+      <nav id="menu" aria-label="Principal"></nav>
+      <div id="conta"></div>
+    </header>
+    <main id="app" tabindex="-1"><p class="carregando">Carregando…</p></main>
+    <div id="aviso" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "Comment": "Pedido: segura as vagas até o pagamento chegar ou o tempo acabar. Pagou: emite os ingressos e avisa. Não pagou: devolve as vagas.",
+  "StartAt": "AguardarPagamento",
+  "States": {
+    "AguardarPagamento": {
+      "Comment": "Guarda o token no pedido e espera o worker de pagamentos devolver sucesso ou falha.",
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "Parameters": {
+        "FunctionName": "${fluxo_fn_arn}",
+        "Payload": {
+          "action": "registrarToken",
+          "orderId.$": "$.orderId",
+          "taskToken.$": "$$.Task.Token"
+        }
+      },
+      "TimeoutSeconds": ${reservation_seconds},
+      "ResultPath": "$.pagamento",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.erro",
+          "Next": "LiberarReserva"
+        }
+      ],
+      "Next": "EmitirIngressos"
+    },
+    "EmitirIngressos": {
+      "Comment": "Idempotente: se rodar de novo, devolve os mesmos ingressos.",
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${fluxo_fn_arn}",
+        "Payload": {
+          "action": "emitirIngressos",
+          "orderId.$": "$.orderId",
+          "pagamento.$": "$.pagamento"
+        }
+      },
+      "ResultSelector": {
+        "orderId.$": "$.Payload.orderId",
+        "eventId.$": "$.Payload.eventId",
+        "ticketIds.$": "$.Payload.ticketIds"
+      },
+      "ResultPath": "$.emissao",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2,
+          "MaxAttempts": 6,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "AvisarPedidoEmitido"
+    },
+    "AvisarPedidoEmitido": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::events:putEvents",
+      "Parameters": {
+        "Entries": [
+          {
+            "EventBusName": "${event_bus_name}",
+            "Source": "bilheteria.pedidos",
+            "DetailType": "PedidoEmitido",
+            "Detail": {
+              "orderId.$": "$.emissao.orderId",
+              "eventId.$": "$.emissao.eventId"
+            }
+          }
+        ]
+      },
+      "ResultPath": null,
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2,
+          "MaxAttempts": 5,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "End": true
+    },
+    "LiberarReserva": {
+      "Comment": "Tempo esgotado, pagamento recusado ou valor errado: as vagas voltam para a venda.",
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${fluxo_fn_arn}",
+        "Payload": {
+          "action": "liberarReserva",
+          "orderId.$": "$.orderId",
+          "erro.$": "$.erro"
+        }
+      },
+      "ResultSelector": {
+        "liberado.$": "$.Payload.liberado",
+        "status.$": "$.Payload.status"
+      },
+      "ResultPath": "$.liberacao",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2,
+          "MaxAttempts": 6,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "ReservaEncerrada"
+    },
+    "ReservaEncerrada": {
+      "Type": "Succeed"
+    }
+  }
+}

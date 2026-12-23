@@ -1,0 +1,22 @@
+{
+  "GET /api/events": { "fn": "eventos", "auth": false },
+  "GET /api/events/{id}": { "fn": "eventos", "auth": false },
+  "GET /api/org/events": { "fn": "eventos", "auth": true },
+  "POST /api/org/events": { "fn": "eventos", "auth": true },
+  "GET /api/org/events/{id}": { "fn": "eventos", "auth": true },
+  "PUT /api/org/events/{id}": { "fn": "eventos", "auth": true },
+  "POST /api/org/events/{id}/options": { "fn": "eventos", "auth": true },
+  "PUT /api/org/events/{id}/options/{optionId}": { "fn": "eventos", "auth": true },
+  "POST /api/orders": { "fn": "pedidos", "auth": true },
+  "GET /api/orders/{id}": { "fn": "pedidos", "auth": true },
+  "GET /api/orders/{id}/boleto.pdf": { "fn": "pedidos", "auth": true },
+  "GET /api/me/orders": { "fn": "pedidos", "auth": true },
+  "GET /api/me/tickets": { "fn": "pedidos", "auth": true },
+  "PUT /api/me/tickets/{id}": { "fn": "pedidos", "auth": true },
+  "POST /api/payments/webhook": { "fn": "pagamentos-api", "auth": false },
+  "POST /api/payments/wakeup/webhook/{organizerId}": { "fn": "pagamentos-api", "auth": false },
+  "POST /api/payments/simulate": { "fn": "pagamentos-api", "auth": true },
+  "POST /api/checkin": { "fn": "checkin", "auth": true },
+  "GET /api/certificates/{code}": { "fn": "certificados", "auth": false },
+  "GET /api/certificates/{code}/pdf": { "fn": "certificados", "auth": false }
+}

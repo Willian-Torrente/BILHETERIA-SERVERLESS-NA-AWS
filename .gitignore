@@ -1,0 +1,15 @@
+node_modules/
+dist/
+docs/
+.DS_Store
+
+# Terraform
+.terraform/
+.build/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+# e-mails e outros dados pessoais de cada ambiente (veja infra/app/envs/exemplo.local.tfvars)
+*.local.tfvars
+!exemplo.local.tfvars

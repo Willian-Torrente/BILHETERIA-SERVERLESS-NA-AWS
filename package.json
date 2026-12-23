@@ -1,0 +1,35 @@
+{
+  "name": "bilheteria-serverless",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilheteria serverless na AWS: cadastro de evento, opções de ingresso, compra, aviso, check-in e certificado.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/unit/**/*.test.js\"",
+    "test:integration": "node --test --test-concurrency=1 \"test/integration/**/*.test.js\"",
+    "test:infra": "cd infra/app && terraform init -backend=false -input=false && terraform validate && terraform test",
+    "db:local": "docker run --rm -d --name bilheteria-ddb-local -p 8000:8000 amazon/dynamodb-local",
+    "local": "npm run build && node scripts/local.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1194.0",
+    "@aws-sdk/client-eventbridge": "^3.1194.0",
+    "@aws-sdk/client-scheduler": "^3.1194.0",
+    "@aws-sdk/client-secrets-manager": "^3.1194.0",
+    "@aws-sdk/client-sesv2": "^3.1194.0",
+    "@aws-sdk/client-sfn": "^3.1194.0",
+    "@aws-sdk/client-sqs": "^3.1194.0",
+    "@aws-sdk/lib-dynamodb": "^3.1194.0",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1194.0",
+    "aws-sdk-client-mock": "^4.1.0",
+    "esbuild": "^0.28.2"
+  }
+}
