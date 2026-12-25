@@ -1,4 +1,4 @@
-# Bootstrap: roda UMA vez por conta, antes de tudo (docs/03-deploy.md).
+# Bootstrap: roda UMA vez por conta, antes de tudo.
 #   - bucket do state do Terraform (versionado, criptografado, privado) com trava nativa
 #   - bloqueio de acesso público ao S3 na conta inteira
 #   - alerta de orçamento por e-mail (FinOps)

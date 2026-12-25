@@ -1,6 +1,6 @@
 # Autenticação: o Cognito guarda as senhas e entrega o token (JWT) que a API confere.
 # Qualquer pessoa pode criar a conta (participante). Organizador e portaria são grupos
-# que alguém de dentro atribui (docs/03-deploy.md).
+# que alguém de dentro atribui.
 resource "aws_cognito_user_pool" "users" {
   name = local.name
 

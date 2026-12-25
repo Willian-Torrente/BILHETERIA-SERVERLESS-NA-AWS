@@ -35,7 +35,7 @@ locals {
 resource "aws_cloudwatch_metric_alarm" "dlq" {
   for_each            = local.dlqs
   alarm_name          = "${local.name}-dlq-${each.key}"
-  alarm_description   = "Há mensagens na DLQ de ${each.key}. Veja docs/04-producao.md (o que fazer quando algo falha)."
+  alarm_description   = "Há mensagens na DLQ de ${each.key}. Veja a mensagem de erro e reprocesse ou descarte."
   namespace           = "AWS/SQS"
   metric_name         = "ApproximateNumberOfMessagesVisible"
   dimensions          = { QueueName = each.value.name }
@@ -98,7 +98,7 @@ resource "aws_cloudwatch_metric_alarm" "api_5xx" {
 
 # ---------------------------------------------------------------- estornos pendentes
 # Pagamento aprovado depois que a reserva expirou, ou com valor diferente do pedido:
-# o dinheiro entrou e não há ingresso. Alguém precisa estornar (docs/04-producao.md).
+# o dinheiro entrou e não há ingresso. Alguém precisa estornar.
 resource "aws_cloudwatch_log_metric_filter" "refund_after_expiry" {
   name           = "${local.name}-pagamento-apos-expirar"
   log_group_name = module.pagamentos_worker.log_group_name

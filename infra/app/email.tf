@@ -1,6 +1,6 @@
 # SES: confirmação de compra, aviso do evento e certificado por e-mail.
 # Conta nova começa no "sandbox": só envia para endereços verificados, até 200 por dia.
-# Para vender de verdade, peça a saída do sandbox (docs/04-producao.md).
+# Para vender de verdade, peça a saída do sandbox.
 locals {
   sender_email = var.sender_email
   test_emails  = toset([for e in var.test_emails : lower(e) if lower(e) != lower(var.sender_email)])

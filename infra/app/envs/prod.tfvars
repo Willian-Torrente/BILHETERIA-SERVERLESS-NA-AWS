@@ -1,4 +1,4 @@
-# Produção. Antes de abrir para o público, veja docs/04-producao.md.
+# Produção. Revise domínio, SES, limites e alarmes antes de abrir para o público.
 env                       = "prod"
 payment_mode              = "indisponivel" # manter bloqueado até aprovar a política de reserva e cancelamento Wakeup
 email_mode                = "ses"
