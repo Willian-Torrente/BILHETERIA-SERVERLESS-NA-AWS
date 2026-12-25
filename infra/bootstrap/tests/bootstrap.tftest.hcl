@@ -54,3 +54,20 @@ run "com_github" {
     error_message = "O deploy só mexe nos papéis bilheteria-*."
   }
 }
+
+run "com_github_sub_imutavel" {
+  command = apply
+
+  variables {
+    github_repository = "fulano/bilheteria"
+    github_sub_prefix = "repo:fulano@111/bilheteria@222"
+  }
+
+  assert {
+    condition = toset(jsondecode(aws_iam_role.github_deploy[0].assume_role_policy).Statement[0].Condition.StringLike["token.actions.githubusercontent.com:sub"]) == toset([
+      "repo:fulano@111/bilheteria@222:ref:refs/heads/main",
+      "repo:fulano@111/bilheteria@222:environment:producao",
+    ])
+    error_message = "Com o formato imutável, só a main e o ambiente producao do repositório podem assumir o papel."
+  }
+}

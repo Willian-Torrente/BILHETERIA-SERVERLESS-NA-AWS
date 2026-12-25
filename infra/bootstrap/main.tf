@@ -43,6 +43,21 @@ variable "github_repository" {
   default     = ""
 }
 
+variable "github_sub_prefix" {
+  description = <<-EOT
+    Início do "sub" do token OIDC quando o repositório usa o formato imutável do GitHub
+    (ex.: repo:dono@123/repositorio@456). Veja com:
+      gh api repos/DONO/REPO/actions/oidc/customization/sub -q .sub_claim_prefix
+    Vazio = formato clássico, repo:dono/repositorio.
+  EOT
+  type        = string
+  default     = ""
+}
+
+locals {
+  github_sub = var.github_sub_prefix != "" ? var.github_sub_prefix : "repo:${var.github_repository}"
+}
+
 provider "aws" {
   region = var.region
   default_tags {
@@ -262,8 +277,8 @@ resource "aws_iam_role" "github_deploy" {
         # Só a branch main (dev) e o ambiente "producao" (com aprovação) podem publicar.
         StringLike = {
           "token.actions.githubusercontent.com:sub" = [
-            "repo:${var.github_repository}:ref:refs/heads/main",
-            "repo:${var.github_repository}:environment:producao",
+            "${local.github_sub}:ref:refs/heads/main",
+            "${local.github_sub}:environment:producao",
           ]
         }
       }
