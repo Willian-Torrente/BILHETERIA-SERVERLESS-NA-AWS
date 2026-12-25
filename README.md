@@ -2,7 +2,7 @@
 
 Venda de ingressos sem servidor: cadastro de evento, opções de ingresso, compra com reserva e cobrança por
 boleto/Pix híbrido pela Wakeup, aviso antes do evento, check-in por QR code na portaria e certificado em PDF.
-Infraestrutura inteira em Terraform, região São Paulo, seguindo os parâmetros dos slides de
+Infraestrutura inteira em Terraform, região Ohio (us-east-2), seguindo os parâmetros dos slides de
 *Computação em Nuvem & Arquiteturas Cloud-Native*.
 
 ## Artigo

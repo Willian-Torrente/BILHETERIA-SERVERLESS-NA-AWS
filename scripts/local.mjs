@@ -16,7 +16,7 @@ const PORT = Number(process.env.PORT || 5173);
 const RESERVATION_MINUTES = Number(process.env.RESERVATION_MINUTES || 15);
 
 Object.assign(process.env, {
-  AWS_REGION: 'sa-east-1',
+  AWS_REGION: 'us-east-2',
   AWS_ACCESS_KEY_ID: 'local',
   AWS_SECRET_ACCESS_KEY: 'local',
   DYNAMODB_ENDPOINT: process.env.DYNAMODB_ENDPOINT || 'http://localhost:8000',

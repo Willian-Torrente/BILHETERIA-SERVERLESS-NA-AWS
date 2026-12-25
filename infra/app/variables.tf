@@ -9,9 +9,9 @@ variable "env" {
 }
 
 variable "region" {
-  description = "Região da AWS. São Paulo deixa os dados pessoais no Brasil (LGPD)."
+  description = "Região da AWS. us-east-2 (Ohio) é a região liberada para o projeto da conta."
   type        = string
-  default     = "sa-east-1"
+  default     = "us-east-2"
 }
 
 variable "owner" {

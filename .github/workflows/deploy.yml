@@ -24,7 +24,7 @@ concurrency:
 
 env:
   TERRAFORM_VERSION: "1.17.3"
-  AWS_REGION: sa-east-1
+  AWS_REGION: us-east-2
 
 jobs:
   testes:

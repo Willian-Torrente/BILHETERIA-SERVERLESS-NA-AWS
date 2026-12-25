@@ -1,7 +1,7 @@
 // LGPD: atende o pedido de exclusão dos dados pessoais de uma pessoa (art. 18, VI).
 //
 //   Simulação (não altera nada; mostra o que seria feito):
-//     TABLE_NAME=bilheteria-prod USER_POOL_ID=sa-east-1_xxxx node scripts/lgpd-excluir.mjs pessoa@exemplo.com
+//     TABLE_NAME=bilheteria-prod USER_POOL_ID=us-east-2_xxxx node scripts/lgpd-excluir.mjs pessoa@exemplo.com
 //   Execução:
 //     ... node scripts/lgpd-excluir.mjs pessoa@exemplo.com --confirmar
 //
