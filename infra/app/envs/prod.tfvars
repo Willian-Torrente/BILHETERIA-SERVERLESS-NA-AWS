@@ -1,6 +1,6 @@
 # Produção. Antes de abrir para o público, veja docs/04-producao.md.
 env                       = "prod"
-payment_mode              = "indisponivel" # pedidos pagos ficam bloqueados até integrar um provedor real
+payment_mode              = "indisponivel" # manter bloqueado até aprovar a política de reserva e cancelamento Wakeup
 email_mode                = "ses"
 reservation_minutes       = 15
 certificate_delay_minutes = 60

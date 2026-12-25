@@ -236,7 +236,7 @@ test('do cadastro do evento ao certificado', { skip: !available && 'DynamoDB Loc
       body: JSON.stringify({ id: 'evt-1', 'detail-type': 'PedidoEmitido', detail: { orderId: orders[0].id } }),
     };
     assert.deepEqual(await notificacoes({ Records: [message] }), { batchItemFailures: [] });
-    assert.ok(await get(keys.notification('evt-1')));
+    assert.ok(await get(keys.notification(`PedidoEmitido#${orders[0].id}`)));
     assert.deepEqual(await notificacoes({ Records: [message] }), { batchItemFailures: [] });
   });
 

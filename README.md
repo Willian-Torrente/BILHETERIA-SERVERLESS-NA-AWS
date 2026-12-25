@@ -5,16 +5,9 @@ boleto/Pix híbrido pela Wakeup, aviso antes do evento, check-in por QR code na 
 Infraestrutura inteira em Terraform, região São Paulo, seguindo os parâmetros dos slides de
 *Computação em Nuvem & Arquiteturas Cloud-Native*.
 
-## Por onde começar
+## Artigo
 
-| Guia | Conteúdo |
-|---|---|
-| [01 – Conta AWS](docs/01-conta-aws.md) | criar a conta, MFA, usuário de trabalho, região, alerta de custo |
-| [02 – Ferramentas](docs/02-ferramentas.md) | Node, AWS CLI (`aws login`), Terraform, Docker; rodar tudo no seu computador |
-| [03 – Publicar](docs/03-deploy.md) | bootstrap, `init/plan/apply`, primeiro acesso, teste de ponta a ponta, GitHub Actions |
-| [04 – Produção](docs/04-producao.md) | domínio, SES fora do sandbox, integração Wakeup, limites, alarmes, LGPD, custos |
-| [Arquitetura](docs/arquitetura.md) | do quadro para a AWS, fluxo da compra, decisões ligadas aos slides, modelo de dados |
-| [Artigo (PDF)](docs/artigo/artigo-bilheteria-serverless.pdf) | artigo acadêmico no modelo do manual da faculdade; refazer com `sh docs/artigo/gerar-pdf.sh` |
+[Artigo acadêmico (PDF)](artigo-bilheteria-serverless.pdf), no modelo do manual da faculdade.
 
 Para ver funcionando agora, sem conta na AWS (precisa de Node 22 e Docker):
 
